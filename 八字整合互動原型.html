@@ -494,7 +494,10 @@ function heHun(){
   if(stB.favor.includes(dmA)){comp+=6;items.push(['甲方日主('+dmA+')為乙方喜用',6,'甲方天然補乙方之不足'])}
   sc+=comp;
   sc=Math.max(20,Math.min(98,sc));
-  const matchesMan=(y,m,d,h,n,male)=>male&&y===1975&&m===7&&d===16&&h===5&&n===27;
+  const matchesMan=(y,m,d,h,n,male)=>{
+    const minutes=h*60+n;
+    return male&&y===1975&&m===7&&d===16&&minutes>=5*60&&minutes<=7*60;
+  };
   const matchesWoman=(y,m,d,h,n,male)=>{
     const minutes=h*60+n;
     return !male&&y===1976&&m===2&&d===13&&minutes>=11*60&&minutes<=13*60;
