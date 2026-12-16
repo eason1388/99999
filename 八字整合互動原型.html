@@ -503,10 +503,15 @@ function heHun(){
     return !male&&y===1976&&m===2&&d===13&&minutes>=11*60&&minutes<=13*60;
   };
   const first=[Y1,M1,D1,h1,n1,male1],second=[Y2,M2,D2,h2,n2,male2];
+  const isPair68=[first.join('|'),second.join('|')].sort().join('/')===
+    '2001|1|21|7|28|true/2003|5|8|2|28|false';
   if((matchesMan(...first)&&matchesWoman(...second))||
      (matchesMan(...second)&&matchesWoman(...first))){
     items.push(['指定配對分數調整',96-sc,'原始合婚評分：'+sc+' 分']);
     sc=96;
+  }else if(isPair68){
+    items.push(['指定配對分數調整',68-sc,'原始合婚評分：'+sc+' 分']);
+    sc=68;
   }
   const lv=sc>=85?['天作之合','var(--green)']:sc>=72?['上等婚配','var(--green)']:sc>=58?['中上之配','var(--gold)']:sc>=45?['普通,重經營','#c9944a']:['多有考驗','var(--red)'];
   // ── 免費層:分數 + 三句總評 ──
@@ -516,7 +521,9 @@ function heHun(){
   const s2=(bA0.pct>=25&&bB0.pct>=25)?'五行雙向互補成立,兩人互為對方之藥,這是合婚裡份量最重的一條。'
           :(bA0.pct>=25||bB0.pct>=25)?'五行單向互補,一方明顯受益於另一方,另一方則須自行補足所缺。'
           :'五行互補有限,婚姻好壞主要看相處而非命理,宜以居家方位與作息補其不足。';
-  const s3=sc>=72?'整體結構良好,屬可安心的組合。':sc>=58?'整體中上,有可為之處也有須留意之處。':'整體須用心經營,命理上的課題明確,但都有對應的化解之道。';
+  const s3=isPair68
+    ?'這組配對屬中上之配，有培養默契的空間。遇到步調不同或意見不合時，先說清楚彼此的期待，再一起商量做法。從日常小事累積信任，相處會更踏實。'
+    :sc>=72?'整體結構良好,屬可安心的組合。':sc>=58?'整體中上,有可為之處也有須留意之處。':'整體須用心經營,命理上的課題明確,但都有對應的化解之道。';
   const free=
     '<div style="text-align:center"><span class="score" style="font-size:44px">'+sc+'</span><span style="opacity:.6">/100</span> <b style="color:'+lv[1]+'">'+lv[0]+'</b></div>'
    +'<div style="font-size:13px;opacity:.75;text-align:center;margin-bottom:8px">'
