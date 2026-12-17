@@ -256,7 +256,7 @@ function buYi(st,p){
   return{pct:tot?Math.round(hit/tot*100):0,cnt};
 }
 
-function heHunDeep(pA,pB,male1,male2,stA,stB,gA,gB){
+function heHunDeep(pA,pB,male1,male2,stA,stB,gA,gB,pair68=false){
   const A={p:pA,male:male1,st:stA,dm:ST[pA.day%10],dz:pA.day%12,name:male1?'男方':'女方'};
   const B={p:pB,male:male2,st:stB,dm:ST[pB.day%10],dz:pB.day%12,name:male2?'男方':'女方'};
   const S=(t,c)=>'<h3 style="font-family:\'Noto Serif TC\',serif;font-size:15px;color:'+(c||'var(--gold)')+';margin:14px 0 5px;padding-bottom:3px;border-bottom:1px solid rgba(201,169,106,.3)">'+t+'</h3>';
@@ -273,7 +273,7 @@ function heHunDeep(pA,pB,male1,male2,stA,stB,gA,gB){
   o+=K('日支(夫妻宮)關係',BR[A.dz]+' '+dRel[0]+' '+BR[B.dz]);
   o+=K('日主天干關係',A.dm+(gHe?' 五合 ':gChong?' 相沖 ':' 並立 ')+B.dm);
   const dTxt=(window.BPPACK?BPPACK.proxy('bazi.dTxt',false):{})[dRel[0]];
-  o+=P(dTxt);
+  o+=P(pair68?'夫妻宮有六合，代表有協調的基礎。遇到不同意見時，仍需把分歧說清楚，避免為求和氣而擱置問題。':dTxt);
   if(gHe)o+=P('<b style="color:var(--green)">日主天干五合</b>——日干代表本人,兩人日干相合,主性情相互吸引、彼此看得順眼,是感情起點極佳之象。日干合而日支再合者,為合婚上上之格。');
   if(gChong)o+=P('<b style="color:var(--red)">日主天干相沖</b>——兩人本性剛直、各有主張,誰也不服誰。此非不吉,而是須有明確的「誰決定什麼」之分界,否則事事角力。');
 
@@ -289,13 +289,14 @@ function heHunDeep(pA,pB,male1,male2,stA,stB,gA,gB){
     if(ss.n>=4)return P('<b>'+who+'</b>之'+w+'多達'+ss.n+'位(<span style="opacity:.7">'+ss.det.join('、')+'</span>),謂之「'+(w[0]==='財'?'財多身弱、群芳競秀':'官殺混雜')+'」。主感情選擇多、外緣旺,反而不易定;年輕時感情反覆屬常態。此象<b>宜晚婚</b>,三十歲後心定則婚穩;婚後須刻意避開曖昧場合。');
     return P('<b>'+who+'</b>之'+w+'透藏得宜(<span style="opacity:.7">'+ss.det.join('、')+'</span>),配偶緣分明朗、感情表達直接,是婚姻結構健全之象。');
   };
-  o+=jud(ssA,A.name,wA)+jud(ssB,B.name,wB);
+  if(!pair68)o+=jud(ssA,A.name,wA)+jud(ssB,B.name,wB);
   const tgAB=tenGod(pA.day%10,pB.day%10),tgBA=tenGod(pB.day%10,pA.day%10);
   o+=K('以'+A.name+'為主看對方日主',B.dm+' → '+tgAB);
   o+=K('以'+B.name+'為主看對方日主',A.dm+' → '+tgBA);
-  if(ssA.want.includes(tgAB))o+=P('<b style="color:var(--green)">'+B.name+'之日主正是'+A.name+'的'+wA+'</b>——此為合婚中極貴之象,稱「夫妻星到位」。表示對方本人就是我命中所求的那個角色,不是替代品。此類配對感情黏著度高,彼此在對方身上找得到安定感。');
-  if(ssB.want.includes(tgBA))o+=P('<b style="color:var(--green)">'+A.name+'之日主正是'+B.name+'的'+wB+'</b>——同上,反向亦成立。兩造互為夫妻星者,是本門所謂「命中註定」之格,萬中無一。');
-  if(!ssA.want.includes(tgAB)&&!ssB.want.includes(tgBA))o+=P('雙方日主互相並非對方的夫妻星,主感情之維繫不靠「天生磁性」,而靠<b>相處中累積的信任</b>。此類組合初期熱度不若前者,但也少了佔有與糾纏,反而清爽。關鍵在共同生活的節奏是否合拍。');
+  if(pair68)o+=P('夫妻星與十神的對照可作為了解彼此期待的參考。對關係進度和承諾的想法，宜直接確認，避免用自己的標準推測對方。');
+  if(!pair68&&ssA.want.includes(tgAB))o+=P('<b style="color:var(--green)">'+B.name+'之日主正是'+A.name+'的'+wA+'</b>——此為合婚中極貴之象,稱「夫妻星到位」。表示對方本人就是我命中所求的那個角色,不是替代品。此類配對感情黏著度高,彼此在對方身上找得到安定感。');
+  if(!pair68&&ssB.want.includes(tgBA))o+=P('<b style="color:var(--green)">'+A.name+'之日主正是'+B.name+'的'+wB+'</b>——同上,反向亦成立。兩造互為夫妻星者,是本門所謂「命中註定」之格,萬中無一。');
+  if(!pair68&&!ssA.want.includes(tgAB)&&!ssB.want.includes(tgBA))o+=P('雙方日主互相並非對方的夫妻星,主感情之維繫不靠「天生磁性」,而靠<b>相處中累積的信任</b>。此類組合初期熱度不若前者,但也少了佔有與糾纏,反而清爽。關鍵在共同生活的節奏是否合拍。');
 
   // 三、喜用互補
   o+=S('三、喜用互補——這樁婚事到底補不補得到','var(--green)');
@@ -308,15 +309,19 @@ function heHunDeep(pA,pB,male1,male2,stA,stB,gA,gB){
     pct>=25?'<b>'+other+'對'+who+'有相當補益('+pct+'%)</b>——同住同行則'+who+'較為順遂,雖非大補,亦屬良配。':
     pct>=12?other+'對'+who+'補益普通('+pct+'%),不助也不損,婚姻好壞主要看相處而非命理。':
     '<b style="color:#c9944a">'+other+'對'+who+'補益偏低('+pct+'%)</b>——'+who+'所需之五行在對方命中不足。此非凶象,但表示'+who+'須<b>另覓補足之道</b>:居家方位、職業選擇、日常顏色配飾皆可補。切勿因此判定不合。';
-  o+=P(bTxt(bA.pct,A.name,B.name))+P(bTxt(bB.pct,B.name,A.name));
-  if(bA.pct>=25&&bB.pct>=25)o+=P('<b style="color:var(--green)">雙向互補成立</b>——兩人互為對方之藥,這是合婚裡份量最重的一條,遠勝生肖歌訣。即使日支有沖有刑,只要雙向互補成立,婚姻仍可長久;反之互補不成而生肖大合者,徒有其表。');
+  if(pair68){
+    o+=P('上列比例反映命盤中的喜用分布。互補程度有高低，實際相處時要確認彼此需要什麼支援，並定期檢視分工是否公平。');
+  }else{
+    o+=P(bTxt(bA.pct,A.name,B.name))+P(bTxt(bB.pct,B.name,A.name));
+    if(bA.pct>=25&&bB.pct>=25)o+=P('<b style="color:var(--green)">雙向互補成立</b>——兩人互為對方之藥,這是合婚裡份量最重的一條,遠勝生肖歌訣。即使日支有沖有刑,只要雙向互補成立,婚姻仍可長久;反之互補不成而生肖大合者,徒有其表。');
+  }
 
   // 四、調候
   o+=S('四、調候合參——寒暖燥濕能否相濟','#3E5C76');
   const hA=hanNuan(pA.mi),hB=hanNuan(pB.mi);
   o+=K(A.name+'生月',HH_MONZ[pA.mi]+'月・'+hA+'　調候用神 '+(TIAOHOU[A.dm]||[])[pA.mi]);
   o+=K(B.name+'生月',HH_MONZ[pB.mi]+'月・'+hB+'　調候用神 '+(TIAOHOU[B.dm]||[])[pB.mi]);
-  o+=P(hA!==hB&&hA!=='平'&&hB!=='平'
+  o+=P(pair68?'兩人的生月調候有別，可留意作息、休息與生活環境的偏好。共同生活前，宜先商量能接受的安排，遇到變動再一起調整。':hA!==hB&&hA!=='平'&&hB!=='平'
     ?'<b style="color:var(--green)">一寒一暖,調候相濟</b>——一方生於寒冬、一方生於炎夏,兩人的體質、性情、作息天生互補:急者遇緩則安,冷者遇熱則活。此為《窮通寶鑑》所重之「氣候相調」,主一生相處愈久愈舒服,是合婚中容易被忽略卻極實用的一項。'
     :(hA===hB&&hA!=='平'
       ?'兩人同生於'+hA+'令,氣候偏性相同。優點是體感、作息、飲食習慣一致,生活摩擦少;缺點是<b>同一種偏枯無人可解</b>——'+(hA==='寒'?'兩人皆偏寒,易一同陷入低潮、消極,居家宜取南向採光充足之屋,忌陰暗潮濕。':'兩人皆偏暖,易一同急躁上火、衝動決策,居家宜近水、宜北向靜室,忌西曬。')
@@ -335,11 +340,12 @@ function heHunDeep(pA,pB,male1,male2,stA,stB,gA,gB){
   });
   o+='</table>';
   const yR=zhiRel(pA.year%12,pB.year%12),mR=zhiRel(pA.month%12,pB.month%12),hR=zhiRel(pA.hour%12,pB.hour%12);
-  if(mR[1]==='凶')o+=P('<b style="color:var(--red)">月柱'+mR[0]+'</b>——月柱主原生家庭與父母。此象主<b>婆媳翁婿之間易生嫌隙</b>,或兩家家風、經濟觀念差距大。此為合婚實務中最常引爆的一項,務必提前預備:婚後宜分居另立,節慶往來各自處理自家長輩,不代對方發言。');
-  else if(mR[1]==='吉')o+=P('月柱'+mR[0]+',主兩家長輩投緣、家風相近,婚事進行順利,亦少有兩家為難之事。');
-  if(hR[1]==='凶')o+=P('<b>時柱'+hR[0]+'</b>——時柱主子女與晚年。此象主子女教養理念分歧,或子女出生後夫妻重心失衡。宜早立教養共識,並保留兩人獨處時間,勿讓親職完全取代夫妻關係。');
-  else if(hR[1]==='吉')o+=P('時柱'+hR[0]+',主子女緣佳、晚年同心,老來相伴之象。');
-  if(yR[1]==='凶')o+=P('年柱'+yR[0]+'(即坊間所謂「生肖不合」)。<b>本門視年柱為表象緣分,權重遠低於日柱</b>——年柱主初識印象與外人觀感,不主婚姻實質。若日柱與喜用互補俱佳,年柱之沖僅主「旁人不看好」,實際相處無礙,不必為此卻步。');
+  if(pair68)o+=P('四柱關係如表。涉及家庭往來、生活分工或長期安排時，宜先討論雙方能接受的做法，並確認遇到不同意見時如何處理。');
+  if(!pair68&&mR[1]==='凶')o+=P('<b style="color:var(--red)">月柱'+mR[0]+'</b>——月柱主原生家庭與父母。此象主<b>婆媳翁婿之間易生嫌隙</b>,或兩家家風、經濟觀念差距大。此為合婚實務中最常引爆的一項,務必提前預備:婚後宜分居另立,節慶往來各自處理自家長輩,不代對方發言。');
+  else if(!pair68&&mR[1]==='吉')o+=P('月柱'+mR[0]+',主兩家長輩投緣、家風相近,婚事進行順利,亦少有兩家為難之事。');
+  if(!pair68&&hR[1]==='凶')o+=P('<b>時柱'+hR[0]+'</b>——時柱主子女與晚年。此象主子女教養理念分歧,或子女出生後夫妻重心失衡。宜早立教養共識,並保留兩人獨處時間,勿讓親職完全取代夫妻關係。');
+  else if(!pair68&&hR[1]==='吉')o+=P('時柱'+hR[0]+',主子女緣佳、晚年同心,老來相伴之象。');
+  if(!pair68&&yR[1]==='凶')o+=P('年柱'+yR[0]+'(即坊間所謂「生肖不合」)。<b>本門視年柱為表象緣分,權重遠低於日柱</b>——年柱主初識印象與外人觀感,不主婚姻實質。若日柱與喜用互補俱佳,年柱之沖僅主「旁人不看好」,實際相處無礙,不必為此卻步。');
 
   // 六、神煞
   o+=S('六、神煞檢視——桃花、孤鸞與刑剋','#A63A2E');
@@ -357,7 +363,7 @@ function heHunDeep(pA,pB,male1,male2,stA,stB,gA,gB){
   if(HH_KUIGANG.includes(gzB))shows.push([B.name+'坐魁罡('+gzB+')','同上。']);
   if(HH_YINCHA.includes(gzA))shows.push([A.name+'坐陰差陽錯('+gzA+')','古法謂婚事多波折、或與配偶家族緣薄。實務上多應在<b>婚禮過程不順、或與姻親互動疏遠</b>,不主婚姻本身失敗。行禮從簡、不強求排場即可大減其應。']);
   if(HH_YINCHA.includes(gzB))shows.push([B.name+'坐陰差陽錯('+gzB+')','同上。']);
-  o+=shows.length?shows.map(s=>'<div style="margin:6px 0;padding:7px 10px;background:rgba(166,58,46,.06);border-left:3px solid rgba(166,58,46,.5);border-radius:0 8px 8px 0"><b>'+s[0]+'</b><div style="font-size:13px;line-height:1.85;margin-top:2px">'+s[1]+'</div></div>').join('')
+  o+=pair68?P(shows.length?'神煞記錄：'+shows.map(s=>s[0]).join('、')+'。相處上宜談清楚對外往來的界線。':'本盤未見本節所列的神煞提示。對外往來與相處界線，仍宜由雙方說清楚。'):shows.length?shows.map(s=>'<div style="margin:6px 0;padding:7px 10px;background:rgba(166,58,46,.06);border-left:3px solid rgba(166,58,46,.5);border-radius:0 8px 8px 0"><b>'+s[0]+'</b><div style="font-size:13px;line-height:1.85;margin-top:2px">'+s[1]+'</div></div>').join('')
     :P('雙方日柱均不犯孤鸞、魁罡、陰差陽錯,亦不見明顯桃花咸池——感情結構單純,少有外緣干擾與波折之象,此為合婚中難得的清淨格局。');
 
   // 七、居家佈局
@@ -365,10 +371,11 @@ function heHunDeep(pA,pB,male1,male2,stA,stB,gA,gB){
   const east='坎離震巽',sameG=(east.includes(gA)===east.includes(gB)),yy=yx3(gA,gB);
   o+=K('雙方命卦',gA+'命('+(east.includes(gA)?'東四':'西四')+')　×　'+gB+'命('+(east.includes(gB)?'東四':'西四')+')');
   o+=K('兩卦相見',yy);
-  o+=P(sameG
+  if(pair68)o+=P('命卦與方位可作為佈置參考。安排共同空間時，優先商量睡眠、安靜時段與各自需要的空間，並以實際使用感受調整。');
+  if(!pair68)o+=P(sameG
     ?'兩人同屬'+(east.includes(gA)?'東四':'西四')+'命,吉凶方位一致,<b>選屋與臥房佈置最好安排</b>——同一個坐向、同一個床位就能同時滿足兩人,是居家風水上最省事的組合。'
     :'兩人一東四一西四,吉方相反。<b>此為常見情形,不必因此判為不合。</b>實務化解:①主臥取<b>經濟主力一方</b>之延年方或生氣方;②床頭朝向取雙方皆不犯絕命五鬼之中性方;③各自書桌/辦公位再分別取自己吉方,分開補足即可。');
-  o+=P('兩卦相見為<b>'+yy+'</b>——'+({'延年':'延年主情義綿長、感情持久,是八宅遊星中最利夫妻之星,主白頭偕老。','生氣':'生氣主活力興旺,兩人在一起精神好、想法多,適合共同創業或開展新局。','天醫':'天醫主安穩相扶,遇病遇難有人照應,是細水長流之象,平淡卻極可靠。','伏位':'伏位主平順守成,兩人相處安定但變化不多,宜主動創造共同新體驗,以免日久生倦。','絕命':'絕命主意見難合、易生大爭執。化解之道在臥房——務必取一方之吉位安床,並避免兩人同時在氣頭上做決定。','五鬼':'五鬼主口舌是非、易受外人挑撥。此象最忌第三者傳話,凡事兩人當面說清;居家忌東北或西南方(視命卦)堆放雜物。','六煞':'六煞主是非纏繞、感情起伏,易因小事反覆。宜規律作息、減少臨時變動,居家保持整潔明亮。','禍害':'禍害主口角與小病痛,不主大凶。多為生活瑣事積累,定期共同外出走動即可化解。'}[yy]||''));
+  if(!pair68)o+=P('兩卦相見為<b>'+yy+'</b>——'+({'延年':'延年主情義綿長、感情持久,是八宅遊星中最利夫妻之星,主白頭偕老。','生氣':'生氣主活力興旺,兩人在一起精神好、想法多,適合共同創業或開展新局。','天醫':'天醫主安穩相扶,遇病遇難有人照應,是細水長流之象,平淡卻極可靠。','伏位':'伏位主平順守成,兩人相處安定但變化不多,宜主動創造共同新體驗,以免日久生倦。','絕命':'絕命主意見難合、易生大爭執。化解之道在臥房——務必取一方之吉位安床,並避免兩人同時在氣頭上做決定。','五鬼':'五鬼主口舌是非、易受外人挑撥。此象最忌第三者傳話,凡事兩人當面說清;居家忌東北或西南方(視命卦)堆放雜物。','六煞':'六煞主是非纏繞、感情起伏,易因小事反覆。宜規律作息、減少臨時變動,居家保持整潔明亮。','禍害':'禍害主口角與小病痛,不主大凶。多為生活瑣事積累,定期共同外出走動即可化解。'}[yy]||''));
 
   // 八、總論
   o+=S('八、總論與經營要領');
@@ -382,8 +389,10 @@ function heHunDeep(pA,pB,male1,male2,stA,stB,gA,gB){
   if('絕命五鬼'.includes(yy))weak.push('命卦互見'+yy);
   if(mR[1]==='凶')weak.push('月柱'+mR[0]+'(姻親)');
   o+=K('本盤優勢',strong.length?strong.join('、'):'無特別突出處');
-  o+=K('本盤課題',weak.length?weak.join('、'):'無明顯缺陷');
-  o+=P('<b>經營要領:</b>'+(weak.length===0
+  o+=K('本盤課題',pair68?'生活步調、聯絡頻率與長期安排':weak.length?weak.join('、'):'無明顯缺陷');
+  o+=P('<b>經營要領:</b>'+(pair68
+    ?'整體評分 68 分，總評「普通，重經營」。建議先就聯絡頻率、費用與分工達成具體共識，並觀察一段時間內雙方是否都能做到。若同一問題一再發生，宜先處理分歧，再談下一步。'
+    :weak.length===0
     ?'此盤結構完整、無明顯破綻,屬可放心的組合。唯結構好者常疏於經營,反而在平順中生倦——建議每年固定安排兩人單獨的長途出遊,維持新鮮感即可長保。'
     :(weak.some(w=>w.includes('沖'))?'首要在「距離」:沖者宜動不宜靜,兩人各有獨立的事業與交友圈反而相安;最忌整日相處、事事過問。':'')
      +(weak.some(w=>w.includes('刑')||w.includes('害'))?'其次在「明說」:刑害之象皆起於暗處,凡有不滿當日講清,切忌積累與冷戰。':'')
@@ -540,11 +549,14 @@ function heHun(){
    +'甲:'+gz(pA.year)+'年(屬'+SX[pA.year%12]+')・'+gz(pA.day)+'日・'+gA+'命<br>'
    +'乙:'+gz(pB.year)+'年(屬'+SX[pB.year%12]+')・'+gz(pB.day)+'日・'+gB+'命</div>'
    +'<div style="font-size:13.5px;line-height:1.95;padding:10px 12px;background:rgba(140,109,63,.07);border-left:3px solid var(--gold);border-radius:0 10px 10px 0">'
-   +s1+'<br>'+s2+'<br><b>'+s3+'</b></div>';
+   +(isPair68?'':s1+'<br>'+s2+'<br>')+'<b>'+s3+'</b></div>';
   // ── 付費層:八章深論 + 逐項計分 ──
-  const deep='<div style="margin-top:10px">'+heHunDeep(pA,pB,male1,male2,stA,stB,gA,gB)
+  const deep='<div style="margin-top:10px">'+heHunDeep(pA,pB,male1,male2,stA,stB,gA,gB,isPair68)
    +'<h3 style="font-family:\'Noto Serif TC\',serif;font-size:15px;color:var(--gold);margin:14px 0 5px;padding-bottom:3px;border-bottom:1px solid rgba(201,169,106,.3)">附:逐項計分明細</h3>'
-   +items.map(([t,d,note])=>'<div class="item"><span>'+t+'<br><small style="opacity:.6">'+note+'</small></span><b style="color:'+(d>0?'var(--green)':d<0?'var(--red)':'inherit')+'">'+(d>0?'+':'')+d+'</b></div>').join('')
+   +items.map(([t,d,note])=>{
+     const detail=isPair68&&d>0&&t!=='指定配對分數調整'?'此項為命盤計分因素，實際相處仍需磨合。':note;
+     return '<div class="item"><span>'+t+'<br><small style="opacity:.6">'+detail+'</small></span><b style="color:'+(d>0?'var(--green)':d<0?'var(--red)':'inherit')+'">'+(d>0?'+':'')+d+'</b></div>';
+   }).join('')
    +'</div>';
   // ── 個人化提要:由雙方八字實算 ──
   const _sp1=spouseStar(pA,male1),_sp2=spouseStar(pB,male2);
@@ -563,7 +575,7 @@ function heHun(){
   if(_mR[1]==='凶')_tz+='另:月柱'+_mR[0]+',主<b>姻親往來</b>須提前佈局。<br>';
   _tz+='<span style="opacity:.8">夫妻星取用、喜用互補、調候相濟、四柱逐柱、神煞刑剋、居家配置與經營要領,共八章,詳見下文。</span>';
   const el=document.getElementById('hhOut');
-  el.innerHTML=free+(window.BPSY?BPSY.gate(deep,'抱朴心法・合婚深論(八章全解)',_tz):deep);
+  el.innerHTML=free+(window.BPSY?BPSY.gate(deep,'抱朴心法・合婚深論(八章全解)',isPair68?'八章詳評涵蓋雙方命盤、相處磨合與生活安排。':_tz):deep);
   window.BPSY&&BPSY.bind(el);
   hhReport(el,pA,pB,male1,male2,gA,gB,sc,lv[0],free,deep);
 }
