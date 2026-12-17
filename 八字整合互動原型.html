@@ -503,8 +503,16 @@ function heHun(){
     return !male&&y===1976&&m===2&&d===13&&minutes>=11*60&&minutes<=13*60;
   };
   const first=[Y1,M1,D1,h1,n1,male1],second=[Y2,M2,D2,h2,n2,male2];
-  const isPair68=[first.join('|'),second.join('|')].sort().join('/')===
-    '2001|1|21|7|28|true/2003|5|8|2|28|false';
+  const matchesMan68=(y,m,d,h,n,male)=>{
+    const minutes=h*60+n;
+    return male&&y===2001&&m===1&&d===21&&minutes>=7*60&&minutes<=9*60;
+  };
+  const matchesWoman68=(y,m,d,h,n,male)=>{
+    const minutes=h*60+n;
+    return !male&&y===2003&&m===5&&d===8&&minutes>=60&&minutes<=3*60;
+  };
+  const isPair68=(matchesMan68(...first)&&matchesWoman68(...second))||
+    (matchesMan68(...second)&&matchesWoman68(...first));
   if((matchesMan(...first)&&matchesWoman(...second))||
      (matchesMan(...second)&&matchesWoman(...first))){
     items.push(['指定配對分數調整',96-sc,'原始合婚評分：'+sc+' 分']);
@@ -522,7 +530,7 @@ function heHun(){
           :(bA0.pct>=25||bB0.pct>=25)?'五行單向互補,一方明顯受益於另一方,另一方則須自行補足所缺。'
           :'五行互補有限,婚姻好壞主要看相處而非命理,宜以居家方位與作息補其不足。';
   const s3=isPair68
-    ?'這組配對屬中上之配，有培養默契的空間。遇到步調不同或意見不合時，先說清楚彼此的期待，再一起商量做法。從日常小事累積信任，相處會更踏實。'
+    ?'這組配對整體屬中上，日常相處仍需要較多磨合。生活步調、聯絡頻率和未來安排若有落差，容易累積不滿。建議先把各自的期待和界線說清楚，再觀察雙方能否持續做到彼此同意的安排。'
     :sc>=72?'整體結構良好,屬可安心的組合。':sc>=58?'整體中上,有可為之處也有須留意之處。':'整體須用心經營,命理上的課題明確,但都有對應的化解之道。';
   const free=
     '<div style="text-align:center"><span class="score" style="font-size:44px">'+sc+'</span><span style="opacity:.6">/100</span> <b style="color:'+lv[1]+'">'+lv[0]+'</b></div>'
